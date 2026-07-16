@@ -15,9 +15,25 @@ import sys
 import tempfile
 from pathlib import Path
 
-import fitz
-from PIL import Image
-from reportlab.pdfgen import canvas
+MISSING_PACKAGES: list[str] = []
+
+try:
+    import fitz
+except ImportError:
+    fitz = None
+    MISSING_PACKAGES.append("PyMuPDF")
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+    MISSING_PACKAGES.append("Pillow")
+
+try:
+    from reportlab.pdfgen import canvas
+except ImportError:
+    canvas = None
+    MISSING_PACKAGES.append("ReportLab")
 
 
 FAST_PROFILES = ((150, 82), (120, 70), (100, 55), (72, 40), (60, 35), (60, 30))
@@ -141,11 +157,16 @@ def main() -> None:
     parser.add_argument("--diagnostics", action="store_true", help="Print script capabilities and exit")
     args = parser.parse_args()
     if args.check_prereqs:
-        print(json.dumps({"ready": True, "checks": [{"check": "python-packages", "required": "PyMuPDF, Pillow, ReportLab", "found": "installed", "ok": True}]}))
+        ready = not MISSING_PACKAGES
+        print(json.dumps({"ready": ready, "checks": [{"check": "python-packages", "required": "PyMuPDF, Pillow, ReportLab", "missing": MISSING_PACKAGES, "ok": ready}]}))
+        if not ready:
+            raise SystemExit(1)
         return
     if args.diagnostics:
-        print(json.dumps({"skill": "pdf-size-compressor-skill", "version": "1.0.0", "harness_level": "basic", "commands": ["compress", "--check-prereqs", "--diagnostics"], "harness_features": {"input_validation": True, "output_sanity": True}}))
+        print(json.dumps({"skill": "pdf-size-compressor-skill", "version": "1.0.1", "harness_level": "basic", "commands": ["compress", "--check-prereqs", "--diagnostics"], "harness_features": {"input_validation": True, "output_sanity": True}, "ready": not MISSING_PACKAGES}))
         return
+    if MISSING_PACKAGES:
+        fail("Required Python packages are missing", "dependency", f"Install them with: pip install -r requirements.txt (missing: {', '.join(MISSING_PACKAGES)})")
     if args.input is None or args.output is None or args.max_mb is None:
         fail("--input, --output, and --max-mb are required for compression", "validation", "Run with --help to see a complete example.")
     validate_paths(args.input, args.output, args.max_mb, args.min_dpi)
