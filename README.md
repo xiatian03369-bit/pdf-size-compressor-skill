@@ -12,12 +12,19 @@ The skill is installed in the local Codex skills directory. Start a new task and
 
 ```powershell
 pip install -r requirements.txt
-./pdf-size-compressor-skill.ps1 --check-prereqs
-./pdf-size-compressor-skill.ps1 --input "C:\path\source.pdf" --output "C:\path\compressed.pdf" --max-mb 10
+powershell -NoProfile -ExecutionPolicy Bypass -File .\pdf-size-compressor-skill.ps1 --check-prereqs
+powershell -NoProfile -ExecutionPolicy Bypass -File .\pdf-size-compressor-skill.ps1 --input "C:\path\source.pdf" --output "C:\path\compressed.pdf" --max-mb 10
 ```
 
 The tool keeps the source unchanged and creates the output only after a candidate passes both page-count and file-size checks.
 If dependencies are missing, `--check-prereqs` returns a JSON result listing the missing packages.
+`-ExecutionPolicy Bypass` applies only to that command and does not change the computer's PowerShell policy.
+
+On macOS or Linux, install the skill for compatible agents with:
+
+```sh
+sh ./install.sh
+```
 
 ## Compression modes
 
@@ -27,7 +34,7 @@ If dependencies are missing, `--check-prereqs` returns a JSON result listing the
 For example:
 
 ```powershell
-./pdf-size-compressor-skill.ps1 --input "C:\path\board.pdf" --output "C:\path\board-under-200mb.pdf" --max-mb 200 --min-dpi 100 --mode quality
+powershell -NoProfile -ExecutionPolicy Bypass -File .\pdf-size-compressor-skill.ps1 --input "C:\path\board.pdf" --output "C:\path\board-under-200mb.pdf" --max-mb 200 --min-dpi 100 --mode quality
 ```
 
 ## Quality tradeoff
