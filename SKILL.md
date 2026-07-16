@@ -1,20 +1,17 @@
 ---
-name: pdf-size-compressor-skill
-description: >-
-  Compress a PDF to a specified maximum file size while retaining computer-screen readability.
-  Use when asked to shrink, reduce, optimize, or compress a PDF (especially below 10 MB),
-  verify page count and final size, or visually check sample pages after compression.
+name: PDF压缩助手
+description: 将 PDF 压缩到指定大小，并保留适合电脑屏幕阅读的清晰度与完整页数校验。
 license: MIT
 activation: /pdf-size-compressor-skill
 metadata:
-  author: Codex
-  version: 1.0.0
+  author: xiatian03369-bit
+  version: 1.0.1
   created: 2026-07-16
-  last_reviewed: 2026-07-16
+  last_reviewed: 2026-07-17
   review_interval_days: 90
 provenance:
-  maintainer: unknown
-  version: 1.0.0
+  maintainer: xiatian03369-bit
+  version: 1.0.1
   created: 2026-07-16
 ---
 # /pdf-size-compressor-skill

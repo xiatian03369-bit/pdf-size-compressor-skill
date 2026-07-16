@@ -12,10 +12,12 @@ The skill is installed in the local Codex skills directory. Start a new task and
 
 ```powershell
 pip install -r requirements.txt
+./pdf-size-compressor-skill.ps1 --check-prereqs
 ./pdf-size-compressor-skill.ps1 --input "C:\path\source.pdf" --output "C:\path\compressed.pdf" --max-mb 10
 ```
 
 The tool keeps the source unchanged and creates the output only after a candidate passes both page-count and file-size checks.
+If dependencies are missing, `--check-prereqs` returns a JSON result listing the missing packages.
 
 ## Compression modes
 
